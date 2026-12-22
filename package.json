@@ -1,19 +1,29 @@
 {
   "name": "pomatch",
   "version": "1.0.0",
-  "description": "��#\u0000 \u0000D\u0000a\u0000t\u0000i\u0000n\u0000g\u0000-\u0000W\u0000e\u0000b\u0000\r\u0000 \u0000",
-  "main": "index.js",
+  "description": "A social networking and dating platform featuring personalised feeds, user discovery, photo sharing and AI-powered date planning in Mauritius.",
+  "main": "server.mjs",
+  "private": true,
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node server.mjs",
+    "seed": "node seed.mjs",
+    "check": "node --check server.mjs && node --check seed.mjs && node --check frontend/js/app.js"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Adisablemf04/Dating-Web.git"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": [
+    "pomatch",
+    "social-networking",
+    "dating",
+    "mongodb",
+    "express",
+    "mauritius"
+  ],
+  "author": "Pawan Goness",
   "license": "ISC",
-  "type": "commonjs",
+  "type": "module",
   "bugs": {
     "url": "https://github.com/Adisablemf04/Dating-Web/issues"
   },

@@ -1,2 +1,16 @@
+# Dependencies
 node_modules/
+
+# Environment variables
 .env
+.env.*
+!.env.example
+
+# Temporary files
+*.bak
+*.log
+frontend-backup-*/
+
+# System files
+.DS_Store
+Thumbs.db

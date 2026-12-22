@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"content="width=device-width, initial-scale=1">
+    <title>Pomatch · Spread your seeds</title>
+    <link rel="icon" href="images/Pomatch.svg">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/app.js" defer></script>
+</head>
+<body>
+    <!-- Website header -->
+    <header>
+        <img src="images/Pomatch.svg"
+             alt="Pomatch"
+             width="150">
+        <div id="account" hidden>
+            <span id="me"></span>
+            <button id="logout" class="light">
+                Log out
+            </button>
+        </div>
+    </header>
+    <main>
+        <!-- Success and error messages -->
+        <p id="status" role="status"></p>
+        <!-- Login and registration -->
+        <section id="welcome" hidden>
+            <div class="hero">
+                <small>POMATCH · MAURITIUS</small>
+                <h1>
+                    Spread your<br>
+                    seeds.
+                </h1>
+                <p>
+                    Share a Moment. Find someone to
+                    share the next one with.
+                </p>
+            </div>
+            <form id="auth">
+                <h2 id="title">Welcome back</h2>
+                <label>
+                    Username
+                    <input type="text"
+                           name="username"
+                           placeholder="Enter your username"
+                           autocomplete="username"
+                           required>
+                </label>
+                <label id="mail" hidden>
+                    Email address
+                    <input type="email"
+                           name="email"
+                           placeholder="Enter your email"
+                           autocomplete="email">
+                </label>
+                <label>
+                    Password
+                    <input type="password"
+                           name="password"
+                           placeholder="Enter your password"
+                           autocomplete="current-password"
+                           required>
+                </label>
+                <button id="submit" type="submit">
+                    Log in
+                </button>
+                <button id="switch"
+                        type="button"
+                        class="light">
+                    Create an account
+                </button>
+            </form>
+        </section>
+        <!-- Main website -->
+        <section id="home" hidden>
+            <!-- Navigation -->
+            <nav aria-label="Pomatch">
+                <button data-page="feed">
+                    My feed
+                </button>
+                <button data-page="discover">
+                    Discover
+                </button>
+                <button data-page="planner">
+                    Date planner
+                </button>
+                <button data-page="profile">
+                    My profile
+                </button>
+            </nav>
+            <!-- Main content -->
+            <div class="column">
+                <!-- Personalised feed -->
+                <section id="feed">
+                    <h2>My feed</h2>
+                    <form id="post">
+                        <label>
+                            Share a Moment
+                            <textarea
+                                name="content"
+                                placeholder="Anyone up for coffee in Moka?"
+                                required></textarea>
+                        </label>
+                        <label>
+                            Optional photo
+                            <input type="file"
+                                   name="image"
+                                   accept="image/jpeg,image/png">
+                        </label>
+                        <button type="submit">
+                            Post Moment
+                        </button>
+                    </form>
+                    <div id="timeline" aria-live="polite"></div>
+                </section>
+                <!-- Discover users and Moments -->
+                <section id="discover" hidden>
+                    <h2>Discover</h2>
+                    <form id="search">
+                        <label>
+                            Search in
+                            <select name="kind">
+                                <option value="users">
+                                    People
+                                </option>
+                                <option value="contents">
+                                    Moments
+                                </option>
+                            </select>
+                        </label>
+                        <label>
+                            Keyword
+                            <input type="search"
+                                   name="q"
+                                   placeholder="Search for a username or Moment"
+                                   required>
+                        </label>
+                        <button type="submit">
+                            Search
+                        </button>
+                    </form>
+                    <div id="results" aria-live="polite"></div>
+                </section>
+                <!-- Date planner -->
+                <section id="planner" hidden>
+                    <h2>Date planner</h2>
+                    <form id="plan">
+                        <label>
+                            Location
+                            <select name="location">
+                                <option value="flic-en-flac">
+                                    Flic en Flac
+                                </option>
+                                <option value="grand-baie">
+                                    Grand Baie
+                                </option>
+                                <option value="port-louis">
+                                    Port Louis
+                                </option>
+                                <option value="bagatelle">
+                                    Bagatelle
+                                </option>
+                            </select>
+                        </label>
+                        <button type="button"
+                                id="preview"
+                                class="light">
+                            Check weather and places
+                        </button>
+                        <label>
+                            Budget for two (Rs)
+                            <input type="number"
+                                   name="budget"
+                                   min="1"
+                                   value="1500"
+                                   required>
+                        </label>
+                        <label>
+                            Preferences
+                            <textarea
+                                name="preferences"
+                                maxlength="250"
+                                placeholder="A sunset walk followed by dinner"
+                                required></textarea>
+                        </label>
+                        <button type="submit">
+                            Generate AI date plan
+                        </button>
+                    </form>
+                    <div id="ideas" aria-live="polite"></div>
+                </section>
+                <!-- User profile -->
+                <section id="profile" hidden>
+                    <h2>My profile</h2>
+                    <form id="picture">
+                        <div id="portrait"></div>
+                        <label>
+                            Profile picture · JPEG or PNG, up to 5 MiB
+                            <input type="file"
+                                   name="image"
+                                   accept="image/jpeg,image/png"
+                                   required>
+                        </label>
+                        <button type="submit">
+                            Update picture
+                        </button>
+                    </form>
+                </section>
+            </div>
+            <!-- AI Icebreaker -->
+            <aside>
+                <form id="ice">
+                    <small>AI ICEBREAKER</small>
+                    <h3>Need a first line?</h3>
+                    <label>
+                        Shared interests
+                        <textarea
+                            name="interests"
+                            maxlength="250"
+                            placeholder="Hiking and photography"
+                            required></textarea>
+                    </label>
+                    <button type="submit">
+                        Suggest a message
+                    </button>
+                    <output id="line"></output>
+                </form>
+                <p>
+                    Gemini receives the text you enter for
+                    AI suggestions. Leave out personal details.
+                </p>
+            </aside>
+        </section>
+    </main>
+</body>
+</html>
